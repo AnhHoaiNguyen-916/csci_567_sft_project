@@ -28,7 +28,8 @@ class ShiftedCIFAR10(Dataset):
         return len(self.images)
 
     def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor]:
-        """Return one tuple (image, label) pair at idx
+        """
+        Return one tuple (image, label) pair at idx
 
         Returns:
             image: torch.Tensor of shape (3, 32, 32), dtype torch.float32.
@@ -46,7 +47,8 @@ def get_loaders(
     seed: int = 912,
 ) -> dict[str, DataLoader]:
     
-    """Load CIFAR-10-C + CIFAR-FLIP and return train/val/test DataLoaders.
+    """
+    Load CIFAR-10-C + CIFAR-FLIP and return train/val/test DataLoaders.
 
     Each .npy file in CIFAR-10-C has 50,000 samples (5 severities x 10,000).
     Therefore, severity-level s occupies indices [(s - 1) * 10000 : s * 10000].
