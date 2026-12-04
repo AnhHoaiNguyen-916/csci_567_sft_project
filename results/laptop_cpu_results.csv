@@ -1,0 +1,2 @@
+corruption,method,n_train,seed,trainable_params,val_acc,test_acc
+defocus_blur,FFT (all),50,0,36479194,0.104,0.095
