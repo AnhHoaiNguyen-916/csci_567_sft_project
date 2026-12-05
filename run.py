@@ -51,7 +51,13 @@ def run_experiments(
         "2-Layer SFT (block1+fc)": ["block1", "fc"],
     }
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if torch.cuda.is_available():
+        device = torch.device("cuda")
+    elif torch.backends.mps.is_available():
+        device = torch.device("mps")
+    else:
+        device = torch.device("cpu")
+        
     print(f"Running on device: {device}")
 
     # Load the pretrained Wide-ResNet model, then save an deep &
@@ -101,9 +107,10 @@ def run_experiments(
 
 # Fast testing on laptop CPU before running the full grid on Jetstream2 A100:
 if __name__ == "__main__":
+    # Real Sweeping Experiment:
     run_experiments(
-        output_csv_location="results/laptop_cpu_results.csv",
-        n_list=[50, 100],
-        seeds=[0],
-        epochs=2,
+        output_csv_location="results/mean_test_acc_vs_retraining_size.csv",
+        n_list=[50, 100, 250, 500, 1000, 2500],
+        seeds=[0, 1, 2],
+        epochs=16,
     )

@@ -11,7 +11,7 @@ def _evaluate(model: nn.Module, loader: DataLoader, device: torch.device) -> flo
     Args:
         model: PyTorch model on given `device`.
         loader: Validation/Test set DataLoader from dataset.py.
-        device: torch.device("cuda") or torch.device("cpu").
+        device: torch.device("cuda") or torch.device("mps") or torch.device("cpu").
 
     Returns: Classification accuracy as a float in [0.0, 1.0].
     """
@@ -60,7 +60,13 @@ def train_one_run(
         Best validation & test accuracy recorded at that exact best-validation epoch.
     """
     if device is None:
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if torch.cuda.is_available():
+            device = torch.device("cuda")
+        elif torch.backends.mps.is_available():
+            device = torch.device("mps")
+        else:
+            device = torch.device("cpu")
+
     model = model.to(device)
 
     # Filter frozen weights such that Adam optimizer can only optimize with unfrozen parameters:
@@ -96,7 +102,13 @@ if __name__ == "__main__":
     from dataset import get_loaders
     from model import load_base_model, set_trainable_blocks
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if torch.cuda.is_available():
+        device = torch.device("cuda")
+    elif torch.backends.mps.is_available():
+        device = torch.device("mps")
+    else:
+        device = torch.device("cpu")
+        
     loaders = get_loaders(n_train=32, batch_size=16, seed=0)
     model = load_base_model().to(device)
     set_trainable_blocks(model, ["fc"])

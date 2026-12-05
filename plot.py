@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("results/laptop_cpu_results.csv")
+df = pd.read_csv("results/mean_test_acc_vs_retraining_size.csv")
 
 print(df[["method", "trainable_params"]].drop_duplicates().to_string(index=False)) # Testing purpose
 
@@ -34,9 +34,9 @@ for method_name in test_acc_stats["method"].unique():
 plt.xlabel("Retraining Set Size (N)")
 plt.ylabel("Test Accuracy")
 plt.title("CIFAR-10-C + CIFAR-FLIP: SFT vs. FFT")
-plt.legend()
+plt.legend(loc="lower right")
 plt.grid(True, alpha=0.4) # easier to track the data points
 
-plt.savefig("results/laptop_cpu_results.png", dpi=300, bbox_inches="tight")
+plt.savefig("results/laptop_GPU_results.png", dpi=300, bbox_inches="tight")
 plt.close()
-print(f"Saved plot to results/laptop_cpu_results.png")
+print(f"Saved plot to results/laptop_GPU_results.png")
