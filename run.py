@@ -105,12 +105,14 @@ def run_experiments(
                     print(f"Done | N={retrain_size} seed={seed} {method_name:28s} | val={val_acc:.3f} test={test_acc:.3f}")
 
 
-# Fast testing on laptop CPU before running the full grid on Jetstream2 A100:
+# Running the full sweep on Jetstream2 A100 GPU:
 if __name__ == "__main__":
-    # Real Sweeping Experiment:
-    run_experiments(
-        output_csv_location="results/mean_test_acc_vs_retraining_size.csv",
-        n_list=[50, 100, 250, 500, 1000, 2500],
-        seeds=[0, 1, 2],
-        epochs=16,
-    )
+    for lr_label, lr_val in [("1e-4", 1e-4), ("1e-5", 1e-5)]:
+        print(f"\n===== Starting sweep for lr={lr_label} =====")
+        run_experiments(
+            output_csv_location=f"results/mean_test_acc_lr_{lr_label}.csv",
+            n_list=[50, 100, 250, 500, 1000, 2500],
+            seeds=[0, 1, 2],
+            epochs=16,
+            lr=lr_val,
+        )
