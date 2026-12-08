@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("results/mean_test_acc_lr_1e-5.csv")
+df = pd.read_csv("results/mean_test_acc_vs_retraining_size.csv")
 
 print(df[["method", "trainable_params"]].drop_duplicates().to_string(index=False)) # Testing purpose
 
@@ -37,6 +37,6 @@ plt.title("CIFAR-10-C + CIFAR-FLIP: SFT vs. FFT")
 plt.legend(loc="lower right")
 plt.grid(True, alpha=0.4) # easier to track the data points
 
-plt.savefig("results/Jetstream_A100_lr_1e-5_results.png", dpi=300, bbox_inches="tight")
+plt.savefig("results/laptop_M4_GPU_lr_1e-3_results.pdf", dpi=300, bbox_inches="tight")
 plt.close()
-print(f"Saved plot to results/Jetstream_A100_lr_1e-5_results.png")
+print(f"Saved plot to results/laptop_M4_GPU_lr_1e-3_results.pdf")
