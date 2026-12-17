@@ -1,0 +1,62 @@
+{
+  "protocol": {
+    "n_train": 500,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_validation": 500,
+    "n_test": 2000,
+    "condition": "defocus_blur severity 5 and label reversal",
+    "checkpoint": "RobustBench CIFAR-10 Standard (corruptions)",
+    "checkpoint_fingerprint": {
+      "kind": "checkpoint file",
+      "sha256": "6ed1c75dad63e8ebdbef365020dd1a7eee5e79cf8a1438bd3bdc3b9c7aab3d44"
+    },
+    "data_sha256": {
+      "defocus_blur.npy": "6140f9954d10d5c606d598ca6e26d5d94a301894e94493035f03182f551b745e",
+      "labels.npy": "e6d972b1238665d8ef54aae5affe8e292dda1eb88a6840bf0f5988cdb649da7b"
+    },
+    "original_source_sha256": {
+      "dataset.py": "08e36e6a04f6d5c2271e545926f98213e176456f08808798bfad416ffd795bfa",
+      "model.py": "ecc3556b8fafea5798c6cefb706e245a5dd42615f02d2e611b6288182e48e988",
+      "train.py": "663c189abba48e28dd8455a06e250bf45b1becd81d796bb4c8ddb0c3137b9e65"
+    },
+    "runner_sha256": "4adbe39c79b939120a4ec7f64dc95b623ea924e0af764e4b042d83c2c70781c6",
+    "batch_size": 16,
+    "epochs": 16,
+    "weight_decay": 0.0001,
+    "optimizer": "Adam",
+    "learning_rates": [
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "mask_seed": 567,
+    "placements": {
+      "early": [
+        6410,
+        0
+      ],
+      "head": [
+        0,
+        6410
+      ],
+      "split": [
+        3205,
+        3205
+      ]
+    },
+    "selection": "Highest validation accuracy. Ties prefer the earliest epoch within a rate, then the first rate in the listed grid."
+  },
+  "environments": [
+    {
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "robustbench": "1.1",
+      "gpu": "NVIDIA A100-SXM4-40GB"
+    }
+  ]
+}

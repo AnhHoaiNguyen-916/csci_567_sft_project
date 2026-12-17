@@ -1,0 +1,4 @@
+seed,n_test,blur_accuracy,remapped_accuracy
+0,2000,0.537,0.537
+1,2000,0.5265,0.5265
+2,2000,0.5075,0.5075
